@@ -4,6 +4,8 @@ title: Microcontroller Code
 
 # Microcontroller Code
 
+**Final code:** for the team system verification I wrote the full fill program, which runs the whole fill with Cole's, Clay's, and Troy's boards. It's on my [Resources](../09-Resources/Resources.md) page.
+
 This is the hardware test program I used for the individual subsystem verification (Nov 25, 2026). It runs on the PIC18F57Q43 Curiosity Nano on my Main Control Board and tests my whole board at once: the ribbon outputs, the ribbon inputs, and the cup sensor ADC.
 
 Download: [Rev7_HW_Test.zip](Rev7_HW_Test.zip) (MPLAB X project) or just [main.c](main.c)

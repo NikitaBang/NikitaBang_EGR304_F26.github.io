@@ -54,11 +54,11 @@ The numbers are from our team's [Product Requirements](https://egr304-2026-f-201
 
 | Requirement | How my board does it |
 |---|---|
-| 6.7 Power | 9-12V in, fuse, 5V regulator with input and output caps |
-| 2.1, 3.1 Pick the amount | UP for preset 1, DOWN for preset 2, then START |
-| 6.1, Design 3.4 Stop any time | STOP button, pump command goes to 00 from any step |
-| 3.3, 3.4 Status | Dispensing, Done, and Fault LEDs |
-| 1.2, 2.2, 2.3, 6.4 Stop at the target | Sends the preset to Troy, stops the pump when Troy says the target is reached |
+| 5.1, 5.3 Power | 9-12V in, fuse, 5V regulator with input and output caps |
+| 2.1, 3.1, 4.1 Pick the amount | UP for preset 1, DOWN for preset 2, then START |
+| 2.6 Stop any time | STOP button, pump command goes to 00 from any step |
+| 3.3, 3.4 Status | Dispensing, Done, and Fault LEDs. As built, the final code shows the status on a laptop instead (see below). |
+| 1.2, 2.2, 2.3 Stop at the target | Sends the preset to Troy, stops the pump when Troy says the target is reached |
 | 2.6 No unintended dispensing | Outputs start low (pump stopped), pull-downs on every ribbon line |
 | 2.4 Repeat fills | Goes back to picking a preset after each fill |
 
@@ -76,6 +76,7 @@ J1-J3 are Wurth 61200821621 2x4 box headers, drawn with the counter-clockwise sy
 
 | Rev | Date | What changed |
 |---|---|---|
+| Final | Dec 3 | No schematic changes. One build mistake: R19-R21 went in as 2.2 ohm instead of the 2.2k on the schematic, so the final code keeps the status LEDs off. Fixes are on my [Hardware V2.0](../08-Hardware-V2/Hardware-V2.md) page. |
 | 7.1 | Nov 25 | As built, no wiring changes. D7-D10 are 1N4007 instead of 1N5817, so a high on the ribbon is about 4.4V. D1, D5, and D6 (the surface-mount indicator LEDs) and HS1 (heat sink) are marked DNP. |
 | 7 | Nov 7 | Took off the 16x2 LCD and its parts (J7, RV1, JP5, R24), plus C7, C14, C15, and C16. Took off J6, J9, the ribbon jumpers (JP3, JP4, JP6-JP11), and TP1, TP6, and TP10-TP17. Added the diodes D7-D10 and pull-downs R30-R33 on the ribbon outputs. J5 is now 2x5, and the spare pins go to test pads TP18-TP31. |
 | 6 | Nov 6 | No wiring changes. Moved the footprints into my NB library and added the Nano socket and heat sink footprints. |

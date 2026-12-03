@@ -89,5 +89,6 @@ It matches this layout, with a few differences:
 - D7-D10 are 1N4007 diodes instead of 1N5817. They use the same DO-41 footprint.
 - D1, D5, and D6 aren't installed. These are the surface-mount indicator LEDs, and hand-soldering them was too much work without the proper equipment. Their pads are empty. Their resistors (R1, R4, R25) are installed.
 - The HS1 heat sink isn't installed. The current is small and the regulator stayed cool during testing.
+- R19-R21 (the status LED resistors) went in as 2.2 ohm instead of 2.2k by mistake. The green and red LEDs stopped working, and the final code keeps the LEDs off. See [Hardware V2.0](../08-Hardware-V2/Hardware-V2.md).
 
 The KiCad ZIP above is Rev 7.1, which marks these parts DNP. The copper and the Gerbers didn't change.

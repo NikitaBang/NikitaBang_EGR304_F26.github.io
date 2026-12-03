@@ -6,6 +6,23 @@ title: Component Selection
 
 These are the parts I picked for my Main Control Board. My teammates' parts are on their own pages. The parts I picked are in bold. The assignment says not to make tables for the microcontroller, buttons, LEDs, resistors, or capacitors, so those don't have one. Prices are DigiKey prices for one part from October 2026.
 
+## Final Major Components
+
+These are the major parts on my final board (Rev 7.1, as built). Passives, buttons, LEDs, and diodes are in the [Bill of Materials](../03-BOM/BOM.md).
+
+| Function | Part | Manufacturer | Part # | Price | Why it's on the final board |
+|---|---|---|---|---|---|
+| Microcontroller | PIC18F57Q43 Curiosity Nano | Microchip | DM164150 | Already owned | Class board. Has the USB programmer and the USB serial port I used for status messages. |
+| Power source | 9V 2A wall adapter | Triad Magnetics | WSU090-2000 | $12.43 | Plenty of current and headroom over 5V for the regulator. |
+| Barrel jack | DC jack, 2.0 mm pin | Same Sky | PJ-102AH | $0.77 | Fits the adapter plug, through-hole so it's strong. |
+| Fuse and holder | T800mA 250V time-lag, 5x20 mm | Littelfuse / Schurter | 0218.800MXP / 0031.8201 | $1.36 (holder) | Cuts the power if something shorts. Time-lag so the start-up surge doesn't blow it. |
+| 5V regulator | 5V 3A low-dropout, TO-220 | STMicroelectronics | LD1085V50 | $2.45 | Replaced the backordered LM1086. Same pinout and output. Runs cool without the heat sink. |
+| Cup sensor | Photoresistor | Advanced Photonix | PDV-P8103 | $0.72 | Simple and cheap. A cup over it makes the reading jump, so it's easy to tell a cup is there. |
+| Op amp | Dual op amp, 8-pin DIP | Microchip | MCP6002-I/P | $0.45 | Rail-to-rail on 5V, so it can buffer and scale the cup sensor for the ADC. |
+| Ribbon headers (x3) | 2x4 box header, 2.54 mm | Wurth Elektronik | 61200821621 | $1.03 | Class 8-wire ribbon. Keyed so the cable only goes in one way. |
+
+Not on the final board: the 16x2 LCD came off in Rev 7, and the heat sink isn't installed.
+
 ## 1. Power Source
 
 | Solution | Pros | Cons |
@@ -112,7 +129,7 @@ So it stays well under the limit. I'll still check the real temperature once the
 
 **Rationale:** Our team requirements say the display has to show the amount, the units, and words like Ready and Filling, and the LCD was the only one that could do all of that.
 
-**Update (Rev 7):** I took the LCD off my board in Rev 7, so my board doesn't have a display anymore. The status shows on three LEDs, and UP and DOWN pick preset 1 or preset 2.
+**Update (Rev 7):** I took the LCD off my board in Rev 7, so my board doesn't have a display anymore. The status shows on three LEDs, and UP and DOWN pick preset 1 or preset 2. In the final code the status shows on a laptop over the Nano's USB instead, because R19-R21 went in as 2.2 ohm and the LEDs are kept off (see [Hardware V2.0](../08-Hardware-V2/Hardware-V2.md)).
 
 ## 8. Ribbon Cable Header
 
@@ -126,34 +143,44 @@ So it stays well under the limit. I'll still check the real temperature once the
 
 **Rationale:** The class uses an 8-wire ribbon with a 2x4 connector, and I need three (J1 to Cole, J2 to Clay, J3 to Troy). The Wurth is the cheapest and it's keyed so the cable can't go in backwards.
 
-## Pin Assignments
+## Pin Assignments and Peripheral Setup
 
-This is how I set up each pin in MCC (Rev 7). "Start high" means the LAT bit is 1 at power-up. None of the pins use the internal weak pull-ups, because every input already has a pull-up or pull-down on the board.
+My final code sets everything up in `init()` in main.c instead of MCC, but this is the same information MCC would show. "Start high" means the LAT bit is 1 at power-up. None of the pins use the internal weak pull-ups, because every input already has a pull-up or pull-down on the board.
 
-| Pin | Subsystem | MCC setting | Connects to |
+| Pin | Subsystem | Setting | Connects to |
 |---|---|---|---|
 | RA0 | Buttons | Digital input | SW1 UP button (preset 1), 10k pull-up, active low |
 | RA1 | Buttons | Digital input | SW2 DOWN button (preset 2), 10k pull-up, active low |
 | RA2 | Buttons | Digital input | SW3 START button, 10k pull-up, active low |
 | RA3 | Buttons | Digital input | SW4 STOP button, 10k pull-up, active low |
 | RF4 | Debug | Digital input | SW5 debug button, 10k pull-up, active low |
-| RA5 | Cup sensor | Analog input (ANA5) | Op amp and low-pass filter output |
-| RD0 | Status LEDs | Digital output, start high | D2 Dispensing LED (yellow), 2.2k, active low |
-| RD1 | Status LEDs | Digital output, start high | D3 Done LED (green), 2.2k, active low |
-| RD2 | Status LEDs | Digital output, start high | D4 Fault LED (red), 2.2k, active low |
-| RF2 | Debug | Digital output, start high | D1 debug LED (red), 2.2k, active low. Not installed (surface-mount) |
-| RC7 | Flow status from Cole | Digital input | J1 pin 3 (S1), 100k pull-down |
-| RC6 | Flow status from Cole | Digital input | J1 pin 4 (S0), 100k pull-down |
-| RD4 | Pump command to Clay | Digital output, start low | J2 pin 1 (C1) through D7 |
-| RD3 | Pump command to Clay | Digital output, start low | J2 pin 2 (C0) through D8 |
-| RF6 | Preset to Troy | Digital output, start low | J3 pin 1 (C1) through D9 |
-| RF5 | Preset to Troy | Digital output, start low | J3 pin 2 (C0) through D10 |
-| RE1 | Weight status from Troy | Digital input | J3 pin 3 (S1), 100k pull-down |
-| RE0 | Weight status from Troy | Digital input | J3 pin 4 (S0), 100k pull-down |
+| RA5 | Cup sensor | Analog input (ANA5) | Op amp and low-pass filter output, through JP2 |
+| RD0 | Status LEDs | Digital output, start high | D2 Dispensing LED (yellow), active low. R19 is 2.2 ohm as built, so it's kept off in the final code. |
+| RD1 | Status LEDs | Digital output, start high | D3 Done LED (green), active low. R20 is 2.2 ohm as built, not used. |
+| RD2 | Status LEDs | Digital output, start high | D4 Fault LED (red), active low. R21 is 2.2 ohm as built, not used. |
+| RF2 | Debug | Digital output, start high | D1 debug LED (red), not installed (surface-mount) |
+| RF3 | Debug | Digital output | Nano's own LED0. Blinks twice a second so I can see the code is running. |
+| RF0 | Debug | UART3 TX (PPS) | Nano's USB serial port to the laptop, 115200 baud |
+| RC7 | Flow status from Cole | Digital input, TTL level | J1 pin 3 (S1), 100k pull-down (R26) |
+| RC6 | Flow status from Cole | Digital input, TTL level | J1 pin 4 (S0), 100k pull-down (R27) |
+| RD4 | Pump command to Clay | Digital output, start low | J2 pin 1 (C1) through D7, 10k pull-down after the diode (R30) |
+| RD3 | Pump command to Clay | Digital output, start low | J2 pin 2 (C0) through D8, 10k pull-down after the diode (R31) |
+| RF6 | Preset to Troy | Digital output, start low | J3 pin 1 (C1) through D9, 10k pull-down after the diode (R32) |
+| RF5 | Preset to Troy | Digital output, start low | J3 pin 2 (C0) through D10, 10k pull-down after the diode (R33) |
+| RE1 | Weight status from Troy | Digital input, TTL level | J3 pin 3 (S1), 100k pull-down (R28) |
+| RE0 | Weight status from Troy | Digital input, TTL level | J3 pin 4 (S0), 100k pull-down (R29) |
 | VTG | Power | | 5V from the LD1085V50 (VOFF tied to GND) |
 | GND | Ground | | Board ground and J1-J3 pin 8 |
 
-RC0-RC5 used to run the LCD. They're spare pins now and go to test pads, along with the other spare pins. J5 has 8 more spare pins. The signal codes are on my [Block Diagram](../01-Block-Diagram/Block-Diagram.md) page.
+| Peripheral | Setting | What it's for |
+|---|---|---|
+| Clock (config bits) | HFINTOSC at 64 MHz, watchdog off, LVP on, external MCLR, single interrupt vector | Main clock |
+| ADC | Channel ANA5 (RA5), VDD and VSS as the reference, FRC clock, right justified, 12-bit | Cup sensor, read every 50 ms |
+| UART3 | TX on RF0 (RF0PPS = 0x26), 115200 baud (U3BRG = 138 with BRGS = 1), 8N1, TX only | Status messages to PuTTY |
+| Timer2 | Fosc/4 with a 1:64 prescaler, period 249, interrupt on | 1 ms tick for all the timing, and the yellow LED duty cycle |
+| Input levels | TTL on RC6, RC7, RE0, RE1 (INLVL) | Teammates' highs come through diodes at about 4.4 V, which is close to the Schmitt-trigger limit |
+
+RC0-RC5 used to run the LCD. They're spare pins now and go to test pads, along with the other spare pins. J5 has 8 more spare pins. The signal codes are on my [Block Diagram](../01-Block-Diagram/Block-Diagram.md) page, and the final code is on my [Resources](../09-Resources/Resources.md) page.
 
 ## Power Budget
 

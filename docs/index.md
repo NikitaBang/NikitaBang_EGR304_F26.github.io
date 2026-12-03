@@ -8,7 +8,7 @@ as part of<br>
 for<br>
 <font size="5">Team 201</font><br>
 
-<b>Updated: November 25, 2026</b>
+<b>Updated: December 3, 2026 (final report)</b>
 </center>
 
 ## About
@@ -28,7 +28,11 @@ It's meant for home kitchen use with plain drinking water, like getting a set am
 
 ## My Board
 
-My board has the buttons and status LEDs the user sees, a light sensor that checks for a cup, and the Curiosity Nano that runs the fill. It tells Troy's board which preset was picked and tells Clay's board when to run the pump. Then it reads the weight status from Troy and the flow status from Cole, and stops the pump when the cup is full.
+My board has the buttons the user presses, a light sensor that checks for a cup, and the Curiosity Nano that runs the fill. It tells Troy's board which preset was picked and tells Clay's board when to run the pump. Then it reads the weight status from Troy and the flow status from Cole, and stops the pump when the cup is full. Every step also prints to a laptop over the Nano's USB.
+
+In the final system test in December, all four boards worked together: START ran Clay's pump, Cole's board reported the flow, and the pump stopped by itself when Troy's board said the cup reached the target.
+
+![My finished Main Control Board](06-PCB/PCB_Photo.jpg){ width="60%" }
 
 * [Block Diagram](01-Block-Diagram/Block-Diagram.md)
 * [Component Selection](02-Component-Selection/Component-Selection.md)
@@ -37,3 +41,5 @@ My board has the buttons and status LEDs the user sees, a light sensor that chec
 * [Power Budget](05-Power-Budget/Power-Budget.md)
 * [PCB](06-PCB/PCB.md)
 * [Microcontroller Code](07-Microcontroller-Code/Code.md)
+* [Hardware V2.0](08-Hardware-V2/Hardware-V2.md): what I'd change in the next version
+* [Resources](09-Resources/Resources.md): the final code project and all the design files
