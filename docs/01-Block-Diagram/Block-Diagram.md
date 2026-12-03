@@ -67,10 +67,10 @@ The numbers are from our team [Product Requirements](https://egr304-2026-f-201.g
 
 | Block | Requirements | How it helps |
 |---|---|---|
-| Power | 5.1, 5.3 | Uses a normal 9V wall adapter and a common 5V regulator (LD1085V50), so the parts are easy to buy. The barrel jack and the T800mA fuse keep the power connection secure and cut it off if something shorts. |
-| Microcontroller | 1.2, 2.3, 2.4, 2.6, 4.2 | Runs the fill: starts the pump, stops it when Troy's board says the target is reached, and goes back to IDLE for the next cup without a restart. It also stops the pump on a fault, after 3 s with no flow, after 60 s, or when the cup is lifted, so it can't keep dispensing. The preset amounts are in code, so they can change without new hardware. |
-| Buttons | 2.1, 3.1, 4.1, 3.5 | UP and DOWN pick preset 1 or 2, START and STOP do what they say. Four buttons is simple enough for a first-time user. |
-| Cup Sensor | 1.2, 2.6, 1.3 | The pump only starts when a cup is covering the sensor, and it stops if the cup is taken away mid-fill. This keeps water from spraying onto the counter. It works with any cup that blocks the light. |
+| Power | 5.1, 5.3, 6.7 | Uses a normal 9V wall adapter and a common 5V regulator (LD1085V50), so the parts are easy to buy. The barrel jack and the T800mA fuse keep the power connection secure and cut it off if something shorts. |
+| Microcontroller | 1.2, 2.3, 2.4, 2.6, 4.2, 6.4 | Runs the fill: starts the pump, stops it when Troy's board says the target is reached, and goes back to IDLE for the next cup without a restart. It also stops the pump on a fault, after 3 s with no flow, after 60 s, or when the cup is lifted, so it can't keep dispensing. The preset amounts are in code, so they can change without new hardware. |
+| Buttons | 2.1, 3.1, 4.1, 3.5, 6.1 | UP and DOWN pick preset 1 or 2, START starts a fill, and STOP stops the pump at any time. Four buttons is simple enough for a first-time user. |
+| Cup Sensor | 1.2, 2.6, 1.3, 6.3 | The pump only starts when a cup is covering the sensor, and it stops if the cup is taken away mid-fill. This keeps water from spraying onto the counter. It works with any cup that blocks the light. |
 | Status LEDs and USB serial | 3.2, 3.3, 3.4 | The laptop shows the preset, when it's filling, and when it's done or faulted. The LEDs were supposed to do this without a laptop. That's a fix for [Hardware V2.0](../08-Hardware-V2/Hardware-V2.md). |
 | Debug | Testing | SW5 prints a full status line and can force DONE. It isn't tied to one requirement, it's how we tested all the others. |
 | Expansion Headers | 4.4 | J5 and the test pads leave 22 spare pins for more presets, a display, or other settings later. |

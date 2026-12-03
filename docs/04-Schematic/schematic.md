@@ -54,11 +54,11 @@ The numbers are from our team's [Product Requirements](https://egr304-2026-f-201
 
 | Requirement | How my board does it |
 |---|---|
-| 5.1, 5.3 Power | 9-12V in, fuse, 5V regulator with input and output caps |
+| 5.1, 6.7 Power | 9-12V in, fuse, 5V regulator with input and output caps |
 | 2.1, 3.1, 4.1 Pick the amount | UP for preset 1, DOWN for preset 2, then START |
-| 2.6 Stop any time | STOP button, pump command goes to 00 from any step |
+| 2.6, 6.1 Stop any time | STOP button, pump command goes to 00 from any step |
 | 3.3, 3.4 Status | Dispensing, Done, and Fault LEDs. As built, the final code shows the status on a laptop instead (see below). |
-| 1.2, 2.2, 2.3 Stop at the target | Sends the preset to Troy, stops the pump when Troy says the target is reached |
+| 1.2, 2.2, 2.3, 6.4 Stop at the target | Sends the preset to Troy, stops the pump when Troy says the target is reached |
 | 2.6 No unintended dispensing | Outputs start low (pump stopped), pull-downs on every ribbon line |
 | 2.4 Repeat fills | Goes back to picking a preset after each fill |
 
