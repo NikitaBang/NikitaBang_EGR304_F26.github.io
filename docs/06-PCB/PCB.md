@@ -18,6 +18,16 @@ Figure 2: 3D view from KiCad
 
 Figure 3: Top copper (left) and bottom copper (right) with the ground pours. The bottom is shown from underneath, so it's mirrored.
 
+## Board Photos
+
+![Bare PCB, front](PCB_Bare_Front.jpg){ width="49%" } ![Bare PCB, back](PCB_Bare_Back.jpg){ width="49%" }
+
+Figure 4: The bare PCB before soldering, front (left) and back (right)
+
+![Finished PCB, front](PCB_Photo.jpg){ width="49%" } ![Finished PCB, back](PCB_Finished_Back.jpg){ width="49%" }
+
+Figure 5: The finished board after soldering and testing, front (left) and back (right). The front has the Curiosity Nano in its socket and the LDR plugged into J8. This is the board that ran in the final system test with all four boards.
+
 ## Files
 
 - [KiCad project ZIP (Rev 7.1, as built)](EGR304_Main_Control_Nikita_Rev7.1.zip): schematic, PCB, my NB footprint library, symbols, and 3D models
@@ -66,7 +76,7 @@ I ran DRC with "Refill all zones" and "Test for parity" turned on. It shows 0 er
 
 ![DRC confirmation](DRC_Confirmation.png){ width="100%" }
 
-Figure 4: DRC results with the board in the same screenshot
+Figure 6: DRC results with the board in the same screenshot
 
 ## Changes After the First Layout
 
@@ -80,11 +90,7 @@ Figure 4: DRC results with the board in the same screenshot
 
 I built and tested the board for the subsystem verification.
 
-![Finished Main Control Board](PCB_Photo.jpg){ width="100%" }
-
-Figure 5: The finished board, with the Curiosity Nano in its socket and the LDR plugged into J8
-
-It matches this layout, with a few differences:
+The photos of the finished board are in [Board Photos](#board-photos) above. It matches this layout, with a few differences:
 
 - D7-D10 are 1N4007 diodes instead of 1N5817. They use the same DO-41 footprint.
 - D1, D5, and D6 aren't installed. These are the surface-mount indicator LEDs, and hand-soldering them was too much work without the proper equipment. Their pads are empty. Their resistors (R1, R4, R25) are installed.
