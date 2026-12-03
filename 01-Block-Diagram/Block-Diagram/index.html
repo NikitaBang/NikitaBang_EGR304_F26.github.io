@@ -1580,22 +1580,22 @@
 <tbody>
 <tr>
 <td>Power</td>
-<td>5.1, 5.3</td>
+<td>5.1, 5.3, 6.7</td>
 <td>Uses a normal 9V wall adapter and a common 5V regulator (LD1085V50), so the parts are easy to buy. The barrel jack and the T800mA fuse keep the power connection secure and cut it off if something shorts.</td>
 </tr>
 <tr>
 <td>Microcontroller</td>
-<td>1.2, 2.3, 2.4, 2.6, 4.2</td>
+<td>1.2, 2.3, 2.4, 2.6, 4.2, 6.4</td>
 <td>Runs the fill: starts the pump, stops it when Troy's board says the target is reached, and goes back to IDLE for the next cup without a restart. It also stops the pump on a fault, after 3 s with no flow, after 60 s, or when the cup is lifted, so it can't keep dispensing. The preset amounts are in code, so they can change without new hardware.</td>
 </tr>
 <tr>
 <td>Buttons</td>
-<td>2.1, 3.1, 4.1, 3.5</td>
-<td>UP and DOWN pick preset 1 or 2, START and STOP do what they say. Four buttons is simple enough for a first-time user.</td>
+<td>2.1, 3.1, 4.1, 3.5, 6.1</td>
+<td>UP and DOWN pick preset 1 or 2, START starts a fill, and STOP stops the pump at any time. Four buttons is simple enough for a first-time user.</td>
 </tr>
 <tr>
 <td>Cup Sensor</td>
-<td>1.2, 2.6, 1.3</td>
+<td>1.2, 2.6, 1.3, 6.3</td>
 <td>The pump only starts when a cup is covering the sensor, and it stops if the cup is taken away mid-fill. This keeps water from spraying onto the counter. It works with any cup that blocks the light.</td>
 </tr>
 <tr>
