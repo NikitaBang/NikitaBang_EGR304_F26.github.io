@@ -921,6 +921,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
+  <a href="#board-photos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Board Photos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#files" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1262,6 +1273,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
+  <a href="#board-photos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Board Photos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#files" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1419,6 +1441,11 @@
 <p>Figure 2: 3D view from KiCad</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../PCB_Top_Copper.png" data-desc-position="bottom"><img alt="Top copper" src="../PCB_Top_Copper.png" width="49%"></a> <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../PCB_Bottom_Copper.png" data-desc-position="bottom"><img alt="Bottom copper" src="../PCB_Bottom_Copper.png" width="49%"></a></p>
 <p>Figure 3: Top copper (left) and bottom copper (right) with the ground pours. The bottom is shown from underneath, so it's mirrored.</p>
+<h2 id="board-photos">Board Photos</h2>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../PCB_Bare_Front.jpg" data-desc-position="bottom"><img alt="Bare PCB, front" src="../PCB_Bare_Front.jpg" width="49%"></a> <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../PCB_Bare_Back.jpg" data-desc-position="bottom"><img alt="Bare PCB, back" src="../PCB_Bare_Back.jpg" width="49%"></a></p>
+<p>Figure 4: The bare PCB before soldering, front (left) and back (right)</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../PCB_Photo.jpg" data-desc-position="bottom"><img alt="Finished PCB, front" src="../PCB_Photo.jpg" width="49%"></a> <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../PCB_Finished_Back.jpg" data-desc-position="bottom"><img alt="Finished PCB, back" src="../PCB_Finished_Back.jpg" width="49%"></a></p>
+<p>Figure 5: The finished board after soldering and testing, front (left) and back (right). The front has the Curiosity Nano in its socket and the LDR plugged into J8. This is the board that ran in the final system test with all four boards.</p>
 <h2 id="files">Files</h2>
 <ul>
 <li><a href="../EGR304_Main_Control_Nikita_Rev7.1.zip">KiCad project ZIP (Rev 7.1, as built)</a>: schematic, PCB, my NB footprint library, symbols, and 3D models</li>
@@ -1506,7 +1533,7 @@
 <h2 id="drc">DRC</h2>
 <p>I ran DRC with "Refill all zones" and "Test for parity" turned on. It shows 0 errors, 0 unconnected items, and 0 parity problems. The 13 warnings are all silkscreen. The J1-J4 and HS1 outlines run to the board edge because those parts sit at the edge, and one LED outline is close to a test pad.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../DRC_Confirmation.png" data-desc-position="bottom"><img alt="DRC confirmation" src="../DRC_Confirmation.png" width="100%"></a></p>
-<p>Figure 4: DRC results with the board in the same screenshot</p>
+<p>Figure 6: DRC results with the board in the same screenshot</p>
 <h2 id="changes-after-the-first-layout">Changes After the First Layout</h2>
 <ul>
 <li>Fixed sharp corners and T-junctions on BTN_START_N, +5V, VREF_2V5, and WT_S0, and closed a tiny gap on GPIO_RB0.</li>
@@ -1517,9 +1544,7 @@
 </ul>
 <h2 id="as-built-nov-25">As Built (Nov 25)</h2>
 <p>I built and tested the board for the subsystem verification.</p>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../PCB_Photo.jpg" data-desc-position="bottom"><img alt="Finished Main Control Board" src="../PCB_Photo.jpg" width="100%"></a></p>
-<p>Figure 5: The finished board, with the Curiosity Nano in its socket and the LDR plugged into J8</p>
-<p>It matches this layout, with a few differences:</p>
+<p>The photos of the finished board are in <a href="#board-photos">Board Photos</a> above. It matches this layout, with a few differences:</p>
 <ul>
 <li>D7-D10 are 1N4007 diodes instead of 1N5817. They use the same DO-41 footprint.</li>
 <li>D1, D5, and D6 aren't installed. These are the surface-mount indicator LEDs, and hand-soldering them was too much work without the proper equipment. Their pads are empty. Their resistors (R1, R4, R25) are installed.</li>
