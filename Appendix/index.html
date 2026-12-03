@@ -12,7 +12,7 @@
         <link rel="canonical" href="https://nikitabang.github.io/NikitaBang_EGR304_F26.github.io/Appendix/">
       
       
-        <link rel="prev" href="../07-Microcontroller-Code/Code/">
+        <link rel="prev" href="../09-Resources/Resources/">
       
       
       
@@ -364,6 +364,50 @@
     
   
   07 Microcontroller Code
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../08-Hardware-V2/Hardware-V2/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  08 Hardware V2
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../09-Resources/Resources/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  09 Resources
 
         </a>
       </li>
@@ -861,6 +905,116 @@
       
   
   
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../08-Hardware-V2/Hardware-V2/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    08 Hardware V2
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../09-Resources/Resources/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    09 Resources
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
     
   
   
@@ -888,7 +1042,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" checked="">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" checked="">
         
           
           <div class="md-nav__link md-nav__container">
@@ -911,8 +1065,8 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_9">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_11">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1114,9 +1268,10 @@
 </tr>
 </tbody>
 </table>
-<p>All boards use 5V logic. Every input has a 100k pull-down so an unplugged cable reads 00, and every output starts low at power-up. There's no power pin on the ribbon. My outputs go through a diode, so a high on my side shows up as about 4.7V.</p>
+<p>All boards use 5V logic. Every input should have a pull-down so an unplugged cable reads 00, and every output starts low at power-up. There's no power pin on the ribbon. My outputs go through a diode with a 10k pull-down after it (R30-R33). With the 1N4007s I used, a high on my side shows up as about 4.4V, so the boards reading it should set their inputs to TTL levels.</p>
+<p>In the final system test, Clay's connector turned out to have pins 1 and 2 swapped compared to mine, so my pump command (pin 2) landed on his RC2. Clay changed his code to read RC2. A beep test from pin to pin before powering up is the fastest way to catch this.</p>
 <h2 id="main-board-states">Main Board States</h2>
-<p>This is the plan for my firmware, based on Cole's flow chart. The timing numbers will get tuned on the real boards.</p>
+<p>This was the plan for my firmware, based on Cole's flow chart. The final fill program on my <a href="../09-Resources/Resources/">Resources</a> page follows it.</p>
 <table>
 <thead>
 <tr>
@@ -1179,6 +1334,7 @@
 </tr>
 </tbody>
 </table>
+<p>In the final code the LEDs are off (R19-R21 are the wrong value), so every state change prints to the laptop instead. The timing stayed the same: 3 s with no flow, 3 s in Done, 1 s in Cancel, plus a 60 s limit on any fill. SW5 prints a status line, or forces Done while filling.</p>
 <p>STOP cancels from any state, and a weight status of 11 (error) also goes to Error. A ribbon input only counts once it reads the same 3 times in a row (10 ms apart), so a read in the middle of a change gets ignored. The container weight is hard-coded on Troy's board for the demo.</p>
 <h2 id="revision-history">Revision History</h2>
 <table>
@@ -1235,6 +1391,11 @@
 <td>Nov 25, 2026</td>
 <td>As built: D7-D10 are 1N4007. D1, D5, D6 (surface-mount indicator LEDs) and the HS1 heat sink marked not installed. Hardware test code added</td>
 </tr>
+<tr>
+<td>Final</td>
+<td>Dec 3, 2026</td>
+<td>Final fill program used with all four boards. Final BOM and power budget, block diagram shows the USB serial link to the laptop, new Hardware V2.0 and Resources pages. No hardware changes from 7.1.</td>
+</tr>
 </tbody>
 </table>
 
@@ -1275,7 +1436,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Footer">
         
           
-          <a href="../07-Microcontroller-Code/Code/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Microcontroller Code">
+          <a href="../09-Resources/Resources/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Resources">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
@@ -1285,7 +1446,7 @@
                 Previous
               </span>
               <div class="md-ellipsis">
-                Microcontroller Code
+                Resources
               </div>
             </div>
           </a>

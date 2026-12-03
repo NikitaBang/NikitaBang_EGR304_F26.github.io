@@ -383,6 +383,50 @@
     
     
       <li class="md-tabs__item">
+        <a href="../../08-Hardware-V2/Hardware-V2/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  08 Hardware V2
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../09-Resources/Resources/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  09 Resources
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
         <a href="../../Appendix/" class="md-tabs__link">
           
   
@@ -657,6 +701,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
+  <a href="#final-major-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Final Major Components
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#1-power-source" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -745,10 +800,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#pin-assignments" class="md-nav__link">
+  <a href="#pin-assignments-and-peripheral-setup" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Pin Assignments
+        Pin Assignments and Peripheral Setup
       
     </span>
   </a>
@@ -1078,6 +1133,116 @@
     
       
         
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../08-Hardware-V2/Hardware-V2/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    08 Hardware V2
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../09-Resources/Resources/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    09 Resources
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
           
         
       
@@ -1150,6 +1315,17 @@
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#final-major-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Final Major Components
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#1-power-source" class="md-nav__link">
@@ -1240,10 +1416,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#pin-assignments" class="md-nav__link">
+  <a href="#pin-assignments-and-peripheral-setup" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Pin Assignments
+        Pin Assignments and Peripheral Setup
       
     </span>
   </a>
@@ -1347,6 +1523,87 @@
 
 <h1 id="component-selection">Component Selection</h1>
 <p>These are the parts I picked for my Main Control Board. My teammates' parts are on their own pages. The parts I picked are in bold. The assignment says not to make tables for the microcontroller, buttons, LEDs, resistors, or capacitors, so those don't have one. Prices are DigiKey prices for one part from October 2026.</p>
+<h2 id="final-major-components">Final Major Components</h2>
+<p>These are the major parts on my final board (Rev 7.1, as built). Passives, buttons, LEDs, and diodes are in the <a href="../../03-BOM/BOM/">Bill of Materials</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Part</th>
+<th>Manufacturer</th>
+<th>Part #</th>
+<th>Price</th>
+<th>Why it's on the final board</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Microcontroller</td>
+<td>PIC18F57Q43 Curiosity Nano</td>
+<td>Microchip</td>
+<td>DM164150</td>
+<td>Already owned</td>
+<td>Class board. Has the USB programmer and the USB serial port I used for status messages.</td>
+</tr>
+<tr>
+<td>Power source</td>
+<td>9V 2A wall adapter</td>
+<td>Triad Magnetics</td>
+<td>WSU090-2000</td>
+<td>$12.43</td>
+<td>Plenty of current and headroom over 5V for the regulator.</td>
+</tr>
+<tr>
+<td>Barrel jack</td>
+<td>DC jack, 2.0 mm pin</td>
+<td>Same Sky</td>
+<td>PJ-102AH</td>
+<td>$0.77</td>
+<td>Fits the adapter plug, through-hole so it's strong.</td>
+</tr>
+<tr>
+<td>Fuse and holder</td>
+<td>T800mA 250V time-lag, 5x20 mm</td>
+<td>Littelfuse / Schurter</td>
+<td>0218.800MXP / 0031.8201</td>
+<td>$1.36 (holder)</td>
+<td>Cuts the power if something shorts. Time-lag so the start-up surge doesn't blow it.</td>
+</tr>
+<tr>
+<td>5V regulator</td>
+<td>5V 3A low-dropout, TO-220</td>
+<td>STMicroelectronics</td>
+<td>LD1085V50</td>
+<td>$2.45</td>
+<td>Replaced the backordered LM1086. Same pinout and output. Runs cool without the heat sink.</td>
+</tr>
+<tr>
+<td>Cup sensor</td>
+<td>Photoresistor</td>
+<td>Advanced Photonix</td>
+<td>PDV-P8103</td>
+<td>$0.72</td>
+<td>Simple and cheap. A cup over it makes the reading jump, so it's easy to tell a cup is there.</td>
+</tr>
+<tr>
+<td>Op amp</td>
+<td>Dual op amp, 8-pin DIP</td>
+<td>Microchip</td>
+<td>MCP6002-I/P</td>
+<td>$0.45</td>
+<td>Rail-to-rail on 5V, so it can buffer and scale the cup sensor for the ADC.</td>
+</tr>
+<tr>
+<td>Ribbon headers (x3)</td>
+<td>2x4 box header, 2.54 mm</td>
+<td>Wurth Elektronik</td>
+<td>61200821621</td>
+<td>$1.03</td>
+<td>Class 8-wire ribbon. Keyed so the cable only goes in one way.</td>
+</tr>
+</tbody>
+</table>
+<p>Not on the final board: the 16x2 LCD came off in Rev 7, and the heat sink isn't installed.</p>
 <h2 id="1-power-source">1. Power Source</h2>
 <table>
 <thead>
@@ -1620,7 +1877,7 @@
 </table>
 <p><strong>Choice:</strong> <strong>Option 3: Newhaven NHD-0216K1Z-FL-YBW (Main Control Board)</strong></p>
 <p><strong>Rationale:</strong> Our team requirements say the display has to show the amount, the units, and words like Ready and Filling, and the LCD was the only one that could do all of that.</p>
-<p><strong>Update (Rev 7):</strong> I took the LCD off my board in Rev 7, so my board doesn't have a display anymore. The status shows on three LEDs, and UP and DOWN pick preset 1 or preset 2.</p>
+<p><strong>Update (Rev 7):</strong> I took the LCD off my board in Rev 7, so my board doesn't have a display anymore. The status shows on three LEDs, and UP and DOWN pick preset 1 or preset 2. In the final code the status shows on a laptop over the Nano's USB instead, because R19-R21 went in as 2.2 ohm and the LEDs are kept off (see <a href="../../08-Hardware-V2/Hardware-V2/">Hardware V2.0</a>).</p>
 <h2 id="8-ribbon-cable-header">8. Ribbon Cable Header</h2>
 <table>
 <thead>
@@ -1650,14 +1907,14 @@
 </table>
 <p><strong>Choice:</strong> <strong>Option 1: Wurth Elektronik 61200821621 (Main Control Board)</strong></p>
 <p><strong>Rationale:</strong> The class uses an 8-wire ribbon with a 2x4 connector, and I need three (J1 to Cole, J2 to Clay, J3 to Troy). The Wurth is the cheapest and it's keyed so the cable can't go in backwards.</p>
-<h2 id="pin-assignments">Pin Assignments</h2>
-<p>This is how I set up each pin in MCC (Rev 7). "Start high" means the LAT bit is 1 at power-up. None of the pins use the internal weak pull-ups, because every input already has a pull-up or pull-down on the board.</p>
+<h2 id="pin-assignments-and-peripheral-setup">Pin Assignments and Peripheral Setup</h2>
+<p>My final code sets everything up in <code>init()</code> in main.c instead of MCC, but this is the same information MCC would show. "Start high" means the LAT bit is 1 at power-up. None of the pins use the internal weak pull-ups, because every input already has a pull-up or pull-down on the board.</p>
 <table>
 <thead>
 <tr>
 <th>Pin</th>
 <th>Subsystem</th>
-<th>MCC setting</th>
+<th>Setting</th>
 <th>Connects to</th>
 </tr>
 </thead>
@@ -1696,79 +1953,91 @@
 <td>RA5</td>
 <td>Cup sensor</td>
 <td>Analog input (ANA5)</td>
-<td>Op amp and low-pass filter output</td>
+<td>Op amp and low-pass filter output, through JP2</td>
 </tr>
 <tr>
 <td>RD0</td>
 <td>Status LEDs</td>
 <td>Digital output, start high</td>
-<td>D2 Dispensing LED (yellow), 2.2k, active low</td>
+<td>D2 Dispensing LED (yellow), active low. R19 is 2.2 ohm as built, so it's kept off in the final code.</td>
 </tr>
 <tr>
 <td>RD1</td>
 <td>Status LEDs</td>
 <td>Digital output, start high</td>
-<td>D3 Done LED (green), 2.2k, active low</td>
+<td>D3 Done LED (green), active low. R20 is 2.2 ohm as built, not used.</td>
 </tr>
 <tr>
 <td>RD2</td>
 <td>Status LEDs</td>
 <td>Digital output, start high</td>
-<td>D4 Fault LED (red), 2.2k, active low</td>
+<td>D4 Fault LED (red), active low. R21 is 2.2 ohm as built, not used.</td>
 </tr>
 <tr>
 <td>RF2</td>
 <td>Debug</td>
 <td>Digital output, start high</td>
-<td>D1 debug LED (red), 2.2k, active low. Not installed (surface-mount)</td>
+<td>D1 debug LED (red), not installed (surface-mount)</td>
+</tr>
+<tr>
+<td>RF3</td>
+<td>Debug</td>
+<td>Digital output</td>
+<td>Nano's own LED0. Blinks twice a second so I can see the code is running.</td>
+</tr>
+<tr>
+<td>RF0</td>
+<td>Debug</td>
+<td>UART3 TX (PPS)</td>
+<td>Nano's USB serial port to the laptop, 115200 baud</td>
 </tr>
 <tr>
 <td>RC7</td>
 <td>Flow status from Cole</td>
-<td>Digital input</td>
-<td>J1 pin 3 (S1), 100k pull-down</td>
+<td>Digital input, TTL level</td>
+<td>J1 pin 3 (S1), 100k pull-down (R26)</td>
 </tr>
 <tr>
 <td>RC6</td>
 <td>Flow status from Cole</td>
-<td>Digital input</td>
-<td>J1 pin 4 (S0), 100k pull-down</td>
+<td>Digital input, TTL level</td>
+<td>J1 pin 4 (S0), 100k pull-down (R27)</td>
 </tr>
 <tr>
 <td>RD4</td>
 <td>Pump command to Clay</td>
 <td>Digital output, start low</td>
-<td>J2 pin 1 (C1) through D7</td>
+<td>J2 pin 1 (C1) through D7, 10k pull-down after the diode (R30)</td>
 </tr>
 <tr>
 <td>RD3</td>
 <td>Pump command to Clay</td>
 <td>Digital output, start low</td>
-<td>J2 pin 2 (C0) through D8</td>
+<td>J2 pin 2 (C0) through D8, 10k pull-down after the diode (R31)</td>
 </tr>
 <tr>
 <td>RF6</td>
 <td>Preset to Troy</td>
 <td>Digital output, start low</td>
-<td>J3 pin 1 (C1) through D9</td>
+<td>J3 pin 1 (C1) through D9, 10k pull-down after the diode (R32)</td>
 </tr>
 <tr>
 <td>RF5</td>
 <td>Preset to Troy</td>
 <td>Digital output, start low</td>
-<td>J3 pin 2 (C0) through D10</td>
+<td>J3 pin 2 (C0) through D10, 10k pull-down after the diode (R33)</td>
 </tr>
 <tr>
 <td>RE1</td>
 <td>Weight status from Troy</td>
-<td>Digital input</td>
-<td>J3 pin 3 (S1), 100k pull-down</td>
+<td>Digital input, TTL level</td>
+<td>J3 pin 3 (S1), 100k pull-down (R28)</td>
 </tr>
 <tr>
 <td>RE0</td>
 <td>Weight status from Troy</td>
-<td>Digital input</td>
-<td>J3 pin 4 (S0), 100k pull-down</td>
+<td>Digital input, TTL level</td>
+<td>J3 pin 4 (S0), 100k pull-down (R29)</td>
 </tr>
 <tr>
 <td>VTG</td>
@@ -1784,7 +2053,43 @@
 </tr>
 </tbody>
 </table>
-<p>RC0-RC5 used to run the LCD. They're spare pins now and go to test pads, along with the other spare pins. J5 has 8 more spare pins. The signal codes are on my <a href="../../01-Block-Diagram/Block-Diagram/">Block Diagram</a> page.</p>
+<table>
+<thead>
+<tr>
+<th>Peripheral</th>
+<th>Setting</th>
+<th>What it's for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clock (config bits)</td>
+<td>HFINTOSC at 64 MHz, watchdog off, LVP on, external MCLR, single interrupt vector</td>
+<td>Main clock</td>
+</tr>
+<tr>
+<td>ADC</td>
+<td>Channel ANA5 (RA5), VDD and VSS as the reference, FRC clock, right justified, 12-bit</td>
+<td>Cup sensor, read every 50 ms</td>
+</tr>
+<tr>
+<td>UART3</td>
+<td>TX on RF0 (RF0PPS = 0x26), 115200 baud (U3BRG = 138 with BRGS = 1), 8N1, TX only</td>
+<td>Status messages to PuTTY</td>
+</tr>
+<tr>
+<td>Timer2</td>
+<td>Fosc/4 with a 1:64 prescaler, period 249, interrupt on</td>
+<td>1 ms tick for all the timing, and the yellow LED duty cycle</td>
+</tr>
+<tr>
+<td>Input levels</td>
+<td>TTL on RC6, RC7, RE0, RE1 (INLVL)</td>
+<td>Teammates' highs come through diodes at about 4.4 V, which is close to the Schmitt-trigger limit</td>
+</tr>
+</tbody>
+</table>
+<p>RC0-RC5 used to run the LCD. They're spare pins now and go to test pads, along with the other spare pins. J5 has 8 more spare pins. The signal codes are on my <a href="../../01-Block-Diagram/Block-Diagram/">Block Diagram</a> page, and the final code is on my <a href="../../09-Resources/Resources/">Resources</a> page.</p>
 <h2 id="power-budget">Power Budget</h2>
 <p>My <a href="../../05-Power-Budget/Power-Budget/">Power Budget</a> is on its own page.</p>
 <h2 id="references">References</h2>

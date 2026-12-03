@@ -381,6 +381,50 @@
     
     
       <li class="md-tabs__item">
+        <a href="08-Hardware-V2/Hardware-V2/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  08 Hardware V2
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="09-Resources/Resources/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  09 Resources
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
         <a href="Appendix/" class="md-tabs__link">
           
   
@@ -943,6 +987,116 @@
     
       
         
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="08-Hardware-V2/Hardware-V2/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    08 Hardware V2
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="09-Resources/Resources/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    09 Resources
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
           
         
       
@@ -1089,7 +1243,7 @@ as part of<br>
 for<br>
 <font size="5">Team 201</font><br>
 
-<b>Updated: November 25, 2026</b>
+<b>Updated: December 3, 2026 (final report)</b>
 </center>
 
 <h2 id="about">About</h2>
@@ -1104,7 +1258,9 @@ for<br>
 </ul>
 <p>It's meant for home kitchen use with plain drinking water, like getting a set amount of water for cooking, coffee, or a water bottle without a measuring cup. We picked kitchen use over lab use because a lab version would need cleaning, sterilization, and chemical safety rules we can't meet this semester. It isn't sterile and isn't meant for other liquids. There's more on this on our team's <a href="https://egr304-2026-f-201.github.io/04-Product-Requirements/#target-customer-and-use">Product Requirements</a> page.</p>
 <h2 id="my-board">My Board</h2>
-<p>My board has the buttons and status LEDs the user sees, a light sensor that checks for a cup, and the Curiosity Nano that runs the fill. It tells Troy's board which preset was picked and tells Clay's board when to run the pump. Then it reads the weight status from Troy and the flow status from Cole, and stops the pump when the cup is full.</p>
+<p>My board has the buttons the user presses, a light sensor that checks for a cup, and the Curiosity Nano that runs the fill. It tells Troy's board which preset was picked and tells Clay's board when to run the pump. Then it reads the weight status from Troy and the flow status from Cole, and stops the pump when the cup is full. Every step also prints to a laptop over the Nano's USB.</p>
+<p>In the final system test in December, all four boards worked together: START ran Clay's pump, Cole's board reported the flow, and the pump stopped by itself when Troy's board said the cup reached the target.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="06-PCB/PCB_Photo.jpg" data-desc-position="bottom"><img alt="My finished Main Control Board" src="06-PCB/PCB_Photo.jpg" width="60%"></a></p>
 <ul>
 <li><a href="01-Block-Diagram/Block-Diagram/">Block Diagram</a></li>
 <li><a href="02-Component-Selection/Component-Selection/">Component Selection</a></li>
@@ -1113,6 +1269,8 @@ for<br>
 <li><a href="05-Power-Budget/Power-Budget/">Power Budget</a></li>
 <li><a href="06-PCB/PCB/">PCB</a></li>
 <li><a href="07-Microcontroller-Code/Code/">Microcontroller Code</a></li>
+<li><a href="08-Hardware-V2/Hardware-V2/">Hardware V2.0</a>: what I'd change in the next version</li>
+<li><a href="09-Resources/Resources/">Resources</a>: the final code project and all the design files</li>
 </ul>
 
 

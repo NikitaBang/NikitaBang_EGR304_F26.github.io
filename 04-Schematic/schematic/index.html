@@ -383,6 +383,50 @@
     
     
       <li class="md-tabs__item">
+        <a href="../../08-Hardware-V2/Hardware-V2/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  08 Hardware V2
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../09-Resources/Resources/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  09 Resources
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
         <a href="../../Appendix/" class="md-tabs__link">
           
   
@@ -1095,6 +1139,116 @@
     
       
         
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../08-Hardware-V2/Hardware-V2/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    08 Hardware V2
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../09-Resources/Resources/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    09 Resources
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
           
         
       
@@ -1413,23 +1567,23 @@
 </thead>
 <tbody>
 <tr>
-<td>6.7 Power</td>
+<td>5.1, 5.3 Power</td>
 <td>9-12V in, fuse, 5V regulator with input and output caps</td>
 </tr>
 <tr>
-<td>2.1, 3.1 Pick the amount</td>
+<td>2.1, 3.1, 4.1 Pick the amount</td>
 <td>UP for preset 1, DOWN for preset 2, then START</td>
 </tr>
 <tr>
-<td>6.1, Design 3.4 Stop any time</td>
+<td>2.6 Stop any time</td>
 <td>STOP button, pump command goes to 00 from any step</td>
 </tr>
 <tr>
 <td>3.3, 3.4 Status</td>
-<td>Dispensing, Done, and Fault LEDs</td>
+<td>Dispensing, Done, and Fault LEDs. As built, the final code shows the status on a laptop instead (see below).</td>
 </tr>
 <tr>
-<td>1.2, 2.2, 2.3, 6.4 Stop at the target</td>
+<td>1.2, 2.2, 2.3 Stop at the target</td>
 <td>Sends the preset to Troy, stops the pump when Troy says the target is reached</td>
 </tr>
 <tr>
@@ -1500,6 +1654,11 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>Final</td>
+<td>Dec 3</td>
+<td>No schematic changes. One build mistake: R19-R21 went in as 2.2 ohm instead of the 2.2k on the schematic, so the final code keeps the status LEDs off. Fixes are on my <a href="../../08-Hardware-V2/Hardware-V2/">Hardware V2.0</a> page.</td>
+</tr>
 <tr>
 <td>7.1</td>
 <td>Nov 25</td>
